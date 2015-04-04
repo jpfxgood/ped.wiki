@@ -154,3 +154,15 @@ The ped_ext_invoke() entry point is called when that keystroke happens and the C
     
 # File find dialog
 ![File Find Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/file_find.png)
+
+The file find dialog allows finding files matching a wildcard and searching their contents for regular expressions. Once a set of files is found you can browse those files and open them in a new buffer if you want.
+
+The top component in the dialog labeled "Found" shows the list of files in the current path (or optionally it's subdirectories) that match the "File:" regular expression and have at least one line matching the "Contains:" regular expression if specified.
+
+The middle component in the dialog labeled "Preview" is a read-only editor view of the file selected in the "Found" component, you can scroll around in the window using standard editor keys, some actions are disabled in this mode.
+
+Regular expressions in this dialog (and in the editor in general) are Python regular expressions documented here: https://docs.python.org/2/library/re.html
+
+The [Search] button re-runs the search with the current settings.
+The [Open] button opens the file that is selected in the "Found" component.
+The [Cancel] button exits the dialog without opening a file.
