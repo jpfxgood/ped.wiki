@@ -136,3 +136,16 @@ The ped_ext_invoke() entry point is called when that keystroke happens and the C
     alt-a,F11:              play back keyboard macro
     alt-i,F1:               this help page is inserted in a buffer
 
+# Dialog keyboard reference
+
+    tab,shift-tab           move forward or back between controls in a Dialog
+    esc                     cancel the dialog
+    enter                   exit with the default action, or if a button has focus exit with that action, in 
+                            a list or file browse component select the current line and move to the next field, 
+                            entry field accept current contents and move to the next field
+    spacebar                on items that have choices toggles through choices
+    down arrow,up arrow     in edit fields up arrow goes back through previous entries in this session
+                            down arrow will erase the current entry field
+    key                     buttons may have key bindings for keyboard shortcuts will exit with that action
+    left-mouse-click        make the control current, if button then exit with that action
+    
