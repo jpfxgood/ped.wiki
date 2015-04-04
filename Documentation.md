@@ -153,4 +153,4 @@ The ped_ext_invoke() entry point is called when that keystroke happens and the C
     left-mouse-click        make the control current, if button then exit with that action
     
 # File find dialog
-
+![File Find Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/file_find.png)
