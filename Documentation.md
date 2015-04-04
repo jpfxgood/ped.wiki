@@ -28,7 +28,7 @@
 All command line parameters can be defaulted by creating a file called ~/.pedopts and including them as they would appear on the command line in the file.
 
 example ~/.pedopts file:
---contrast --username=Foo --password=password
+    --contrast --username=Foo --password=password
 
 
 ## keymap and keydef files
