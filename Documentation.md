@@ -151,7 +151,22 @@ The ped_ext_invoke() entry point is called when that keystroke happens and the C
                             down arrow will erase the current entry field
     key                     buttons may have key bindings for keyboard shortcuts will exit with that action
     left-mouse-click        make the control current, if button then exit with that action
-    
+
+# File open dialog
+![File Open Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/file_open.png)   
+
+The file open dialog shows up if the editor is started with no arguments or without piped input and when invoked for opening a new file in the editor or saving the current buffer under a new name.
+
+The "Path:" control shows the path that is currently being viewed, you can type in an absolute path into this field. It isn't very tolerant of typing in an invalid path, I think at the moment it just crashes.
+
+The "Directory Listing:" control shows a list of the directories and files in the current path. Selecting a directory will change the "Path:" to that directory and refresh the "Directory Listing:" this is the safe way to move about in this dialog. Choosing a file will populate the "File:" field with that file name.
+
+Typing a new filename that doesn't exist in the directory specified by "Path:" and choosing [OK] will create that file in that directory and open it.
+
+If "File:" refers to an existing file in "Path:" then choosing [OK] will open it.
+
+Choosing [CANCEL] will abandon the dialog and if it was launched by starting ped with no arguments the editor will exit.
+ 
 # File find dialog
 ![File Find Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/file_find.png)
 
@@ -164,5 +179,8 @@ The middle component in the dialog labeled "Preview" is a read-only editor view 
 Regular expressions in this dialog (and in the editor in general) are Python regular expressions documented here: https://docs.python.org/2/library/re.html
 
 The [Search] button re-runs the search with the current settings.
+
 The [Open] button opens the file that is selected in the "Found" component.
+
 The [Cancel] button exits the dialog without opening a file.
+
