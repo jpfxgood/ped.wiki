@@ -65,6 +65,7 @@ ped will load extensions which follow the extension pattern from ~/.pedextension
 
 The extension is a python module with the following properties:
 It implements two functions with the following signature and behavior:
+
     def ped_ext_info():
         """ return registration information for extension_manager """
         return ( "CMD_{NAME}", "{CONTEXT}", "KEYTAB_{NAME}", "KEYTAB_{NAME}", "{extension name}" )
