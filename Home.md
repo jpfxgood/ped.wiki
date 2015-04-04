@@ -27,8 +27,5 @@ At the moment I'm working on optimizing the display rendering to not display mor
 
 I plan to move additional features out of the core editor and into extensions so that it will be easy to pare the editor down as needed. Candidates are svn browsing, and news reading, but I could probably also move file find/browse as well.
 
-I'll probaby work on writing some automated tests, since right now I just try a bunch of things that I do all the time to make sure they still work and that's it. So there are often regressions that I only fix when I finally run into them.
+I'll probably work on writing some automated tests, since right now I just try a bunch of things that I do all the time to make sure they still work and that's it. So there are often regressions that I only fix when I finally run into them.
 
-## Documentation
-
-Have a look at the wiki page for usage and configuration documentation.
