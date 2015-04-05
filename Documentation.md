@@ -184,3 +184,19 @@ The [Open] button opens the file that is selected in the "Found" component.
 
 The [Cancel] button exits the dialog without opening a file.
 
+# Search and Replace
+![Search Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/search_dialog.png)
+![Replace Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/replace_dialog.png)
+
+# SVN history browser
+![SVN browser image](https://github.com/jpfxgood/ped/blob/master/images/svn_browser.png)
+
+# NNTP news reader
+![News Reader Image](https://github.com/jpfxgood/ped/blob/master/images/news_reader.png)
+![News Reader Configuration](https://github.com/jpfxgood/ped/blob/master/images/news_config.png)
+
+# AIM instant messaging extension
+![AIM Instant Messaging Extension Image](https://github.com/jpfxgood/ped/blob/master/images/aim_chat_extension.png)
+
+# Code xref/search extension
+![Code XREF/search extension image](https://github.com/jpfxgood/ped/blob/master/images/xref_extension.png)
