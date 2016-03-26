@@ -213,3 +213,43 @@ The [Cancel] button exits the dialog without opening a file.
                              python regular expression to search for
        -f, --filenames       just print file names with matches
        -n, --numbers         print line numbers
+
+## hex
+     Usage: hex [options] {files to dump as hex}
+
+     A hex dump utility for ped
+
+     Options:
+       -h, --help            show this help message and exit
+       -n NUMCHUNKS, --numchunks=NUMCHUNKS
+                             Number of 8 byte chunks to display
+## pless
+     A less replacement sort of, it launches the editor in read only mode on either a stream or a file
+
+## train_keydef
+     A tool to train a keydef file on a new platform, for example I used it on a macbook pro to create a usable mapping.
+
+
+## xref
+
+     Usage: xref [options] {files to cross reference}
+
+     A quick xref for the ped editor
+
+     Options:
+       -h, --help            show this help message and exit
+       -r, --recurse         Process directories recursively
+       -v, --verbose         Output status while processing
+       -p PATTERN, --pattern=PATTERN
+                        File pattern to match
+       -e EXCLUDE, --exclude=EXCLUDE
+                        File path pattern to exclude
+       -d DIRECTORY, --directory=DIRECTORY
+                        Starting directory
+       -n NUMTHREADS, --numthreads=NUMTHREADS
+                        Number of threads to use indexing/querying
+       -q QUERY, --query=QUERY
+                        query a name
+
+     NOTE: xref depends on the whoosh python full text search engine
+
