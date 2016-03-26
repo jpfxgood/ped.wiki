@@ -200,3 +200,16 @@ The [Cancel] button exits the dialog without opening a file.
 
 # Code xref/search extension
 ![Code XREF/search extension image](https://github.com/jpfxgood/ped/blob/master/images/xref_extension.png)
+
+# Other Command Line Tools
+## pyfind
+     Usage: {cmd |} pyfind [options] {files to search}
+
+     A python grep utility that uses python regular expressions
+
+     Options:
+       -h, --help            show this help message and exit
+       -p PATTERN, --pattern=PATTERN
+                             python regular expression to search for
+       -f, --filenames       just print file names with matches
+       -n, --numbers         print line numbers
