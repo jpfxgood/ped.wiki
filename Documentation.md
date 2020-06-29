@@ -9,18 +9,11 @@
       -h, --help            show this help message and exit
       -f, --file_find       start in file find mode, optional args file find
                             pattern and text find pattern and recurse yes/no
-      -s, --svn_browse      start in SVN browse mode, optional args path, file,
-                            revision
       -c, --contrast        start display in higher contrast
       -r, --readonly        open file in read only mode
-      -n, --newsbrowse      launch in news browse mode
       -b BACKUPROOT, --backuproot=BACKUPROOT
                             directory root for backup dir, if exists will be used,
                             otherwise homedir will be used
-      -u USERNAME, --username=USERNAME
-                            svn username
-      -p PASSWORD, --password=PASSWORD
-                            svn password
       -d, --dumpkeymap      dump the default keymap to ~/.pedkeymap and default
                             kedefs to ~/.pedkeydef and exit
 
@@ -29,7 +22,7 @@ All command line parameters can be defaulted by creating a file called ~/.pedopt
 
 example ~/.pedopts file:
 
-    --contrast --username=Foo --password=password
+    --contrast
 
 
 ## keymap and keydef files
@@ -109,12 +102,10 @@ The ped_ext_invoke() entry point is called when that keystroke happens and the C
     alt-e:                  edit a new file
     alt-h:                  split the current window horizontally
     alt-v:                  split the current window vertically
-    alt-s:                  display svn history and diff browser for current file/directory
-    alt-r:                  read nntp news
     tab:                    indent from the current position to the next tab stop
                             if lines are selected then indent the set of lines
-    shift-tab:              unindent from the current posiion or the nearest blank space to the left
-                            if lines are selected then unindent the set of lines
+    shift-tab:              un-indent from the current position or the nearest blank space to the left
+                            if lines are selected then un-indent the set of lines
     up arrow, down arrow,
     left arrow, right arrow,
     page up, page down:     move cursor in file
@@ -125,6 +116,7 @@ The ped_ext_invoke() entry point is called when that keystroke happens and the C
     home:                   once beginning of line, twice top of window, three times top of file
     end:                    once end of line, twice end of window, three times end of file
     F10:                    run shell command capture output in a buffer
+    Shift F10:              open files from sftp
     F2:                     refresh the screen
     F5:                     search forward
     Shift F5:               search backward
@@ -134,10 +126,9 @@ The ped_ext_invoke() entry point is called when that keystroke happens and the C
     F7:                     transfer clipboard to x clipboard (if xclip is installed)
     F8:                     transfer clipboard from x clipboard (if xclip is installed)
     F9:                     toggle recording of keyboard macro
-    alt-a,F11:              play back keyboard macro
+    alt-a,F11:                    play back keyboard macro
     alt-i,F1:               this help page is inserted in a buffer
-    left-mouse-click        move cursor to window and location
-    left-mouse-drag         select text under cursor
+
 
 # Dialog keyboard reference
 
@@ -188,19 +179,6 @@ The [Cancel] button exits the dialog without opening a file.
 ![Search Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/search_dialog.png)
 ![Replace Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/replace_dialog.png)
 
-# SVN history browser
-![SVN browser image](https://github.com/jpfxgood/ped/blob/master/images/svn_browser.png)
-
-# NNTP news reader
-![News Reader Image](https://github.com/jpfxgood/ped/blob/master/images/news_reader.png)
-![News Reader Configuration](https://github.com/jpfxgood/ped/blob/master/images/news_config.png)
-
-# AIM instant messaging extension
-![AIM Instant Messaging Extension Image](https://github.com/jpfxgood/ped/blob/master/images/aim_chat_extension.png)
-
-# Code xref/search extension
-![Code XREF/search extension image](https://github.com/jpfxgood/ped/blob/master/images/xref_extension.png)
-
 # Other Command Line Tools
 ## pyfind
      Usage: {cmd |} pyfind [options] {files to search}
@@ -229,27 +207,4 @@ The [Cancel] button exits the dialog without opening a file.
 ## train_keydef
      A tool to train a keydef file on a new platform, for example I used it on a macbook pro to create a usable mapping.
 
-
-## xref
-
-     Usage: xref [options] {files to cross reference}
-
-     A quick xref for the ped editor
-
-     Options:
-       -h, --help            show this help message and exit
-       -r, --recurse         Process directories recursively
-       -v, --verbose         Output status while processing
-       -p PATTERN, --pattern=PATTERN
-                        File pattern to match
-       -e EXCLUDE, --exclude=EXCLUDE
-                        File path pattern to exclude
-       -d DIRECTORY, --directory=DIRECTORY
-                        Starting directory
-       -n NUMTHREADS, --numthreads=NUMTHREADS
-                        Number of threads to use indexing/querying
-       -q QUERY, --query=QUERY
-                        query a name
-
-     NOTE: xref depends on the whoosh python full text search engine
 
