@@ -9,12 +9,9 @@ I guess this was an act of vanity, stupidity, or stubbornness, but it was fun an
 
 If you find bugs let me know or send me a fix I may apply it or fix the bug or not. I don't warrant that this code is good for any particular purpose.  
 
-I'm not interested in code reviews or critiques, I know it's a hack and that many parts of it are sloppy ill-considered, inefficient, under-implemented, buggy or just dangerous, please take this as read. If you're new to programming, don't take this as an example of good coding style. If you're someone google-stalking me about a job, please understand that this is not representative of my professional work, it's something I do in moments of scarce free time and with the above caveats.
-
-
 ## Installation
 
-Check out the source code to a path.
+Check out the source code to a path OR download the release zip file and unzip it there.
 
 Put the path on your operating system's execution path.
 
