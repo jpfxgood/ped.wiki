@@ -10,6 +10,12 @@ I guess this was an act of vanity, stupidity, or stubbornness, but it was fun an
 If you find bugs let me know or send me a fix I may apply it or fix the bug or not. I don't warrant that this code is good for any particular purpose.  
 
 ## Installation
+Install from pypi:
+
+    python3 -m pip install ped-editor
+
+OR
+
 
 Check out the source code to a path OR download the release zip file and unzip it there.
 
