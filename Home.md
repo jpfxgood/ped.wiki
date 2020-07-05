@@ -14,6 +14,8 @@ Install from pypi:
 
     python3 -m pip install ped-editor
 
+Make sure that ~/.local/bin is on your PATH
+
 OR
 
 
