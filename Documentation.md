@@ -177,7 +177,34 @@ The [Cancel] button exits the dialog without opening a file.
 
 # Search and Replace
 ![Search Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/search_dialog.png)
+
+The Search Dialog comes up when you search either forward or backwards. The Pattern field should be a [Python regular expression](https://docs.python.org/3/library/re.html) that will be used to match text in your current document starting from the current position. If the pattern is found the matching text will be marked. This means it can be copied, cut, or deleted. Pressing any navigation key will clear the mark. Searching again using the F3 key will mark the next matching string in that direction.
+
 ![Replace Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/replace_dialog.png)
+
+The replace dialog works similarly except that you will also enter a string to replace the found text with. Remember, a Python regular expression could match variable amounts of text so you should consider this when using replace. Replace prompts you for each replacement and you have the option to say no don't replace this one, yes replace this one, replace all of the remaining or cancel the replace.
+
+A search and replace is treated as a single undo action so if you mess up you can just undo it and go back and fix it.
+
+# Shell command dialog
+![Shell Command Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/shell_cmd.png)
+
+The input to the Shell command dialog is a shell command that you want executed and the output of that command will be put into a new read only buffer and become the current buffer in your current editor frame. One thing to consider is that depending on what you edited last the current directory for that shell will be different. If you want to be sure, be explicit about paths in your shell commands.
+
+# SFTP File Manager dialog
+![SFTP File Manager Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/sftp_dialog.png)
+
+The SFTP dialog allows you to browse a remote file system using SFTP and get, put, or open (get and open), files. 
+
+The SSH Username field is your username on the remote file system you're trying to access. SSH Password field is your password. SSH Path is an ssh path of the form ssh://hostname:port_number/directory/subdirectory. The SSH Directory Listing panel will show you the listing of files on the remote site. Choosing a DIR entry in that panel will change directories, a file entry will populate the SSH File field which is the remote file to act on with GET, PUT, or OPEN. 
+
+The Local Path refers to the current path on the local machine and similarly the Local Directory Listing shows the current listing for that path on the local file system. Navigation and selection work the same.
+
+The GET button will initiate a transfer from the current SSH Path and SSH File to the current Local Path and Local File. NOTE: You should manually enter a filename into the Local File field if you don't want to overwrite a file perhaps selected in the Local Directory Listing.
+
+The PUT button initiates the transfer in the opposite direction with the same caveat for the SSH File field if you don't want to accidentally overwrite a remote file.
+
+The OPEN button does a GET and then opens the file with the editor and makes it the current buffer in the current frame.
 
 # Other Command Line Tools
 ## pyfind
