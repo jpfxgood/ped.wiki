@@ -274,3 +274,10 @@ The CMD_{NAME} can refer to an existing editor command in which case the intent 
 
 The ped_ext_invoke() entry point is called when that keystroke happens and the CMD_{NAME} is invoked, target is the context object for the invocation so if {CONTEXT} was EDITOR it will be the Editor object that fired the CMD or it will be the EditorManager object for MANAGER and Dialog object for DIALOG. ped_ext_invoke should do whatever it wants during this execution and then return True to replace the default key handling or False to let the default key handling proceed.
 
+# Backups and logs
+
+The Editor creates a backup of each file you edit just before overwriting it on a save. The backups are saved at ~/.pedbackup/{the full original path of the file} by default, this can be overridden by the --backuproot command line option.
+
+If the Editor should exit suddenly with an error message a log of the error and stacktrace will appear at ~/.pedbackup/ped.log this can be useful when filing an issue or fixing it.
+
+Errors in the SFTP File Manager will log to ~/.pedbackup/ssh_mod.log which can be helpful if you are having issues connecting to an SFTP server or if you are filing an issue or fixing it.
