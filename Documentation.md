@@ -143,6 +143,23 @@ The ped_ext_invoke() entry point is called when that keystroke happens and the C
     key                     buttons may have key bindings for keyboard shortcuts will exit with that action
     left-mouse-click        make the control current, if button then exit with that action
 
+# Main Editor screen
+![Main Editor Screen Image](https://github.com/jpfxgood/ped/blob/master/images/editor_screen.png)
+
+The design of the main editor screen was to give as much screen real-estate to the files being edited with minimal "chrome." ped supports opening and editing multiple files in multiple frames. The current frame has a highlighted header bar. The header bar of each frame has the following information from left to right: number of lines in the file, current cursor line in file, current cursor position in the line, an asterisk or blank to indicate if the file is modified or not, the full path of the file being edited, an indicator REC when in keyboard macro recording mode, PBK when in macro playback mode, or blank. Frames a separated by a single vertical line on the left.
+
+The current frame can be split using the Alt-v for vertical or Alt-h for horizontal, the current buffer for the frame can be cycled with Alt-p for previous and Alt-n for next buffer. Alt-k will delete the current frame and will automatically take over the space for another frame and switch to it. Alt-d will close the buffer being edited in the frame and move to the next buffer, if that buffer was also being viewed in other frames they will be deleted and the frames adjusted. Alt-z will zoom the current frame removing all the others. Alt-b will show the Buffer dialog and allow you to choose a buffer for the current frame. Alt-e will open the File dialog and will let you open a new buffer and make it current in the current frame. Alt-j toggles the current buffer from clipping lines in the frame to wrapping at the width.
+
+The F4 key moves through the frames sequentially, clicking the mouse in a frame will make it the current frame and moves the cursor to the location clicked. Clicking and dragging and releasing inside a frame will mark all of the swiped text (sorry there is no feedback during mouse movement).
+
+You can see the help for the editor in a buffer by pressing F1. 
+
+You can start recording a keyboard macro by pressing F9, end recording by pressing F9 again. You can play the macro by pressing F11 or Alt-a.
+
+You can transfer the system clipboard to the current editor clipboard by pressing F8, F7 transfers the current editor clipboard to the system clipboard.
+
+Alt-w or Ctrl-s will save the current buffer in the frame. Alt-x will attempt to save all modified buffers before exiting. If a file has been modified outside of the editor you will be prompted to approve overwriting those changes. Esc will exit the editor without saving, it will warn you if you have modified buffers and you can cancel the exit.
+
 # File open dialog
 ![File Open Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/file_open.png)   
 
@@ -158,6 +175,11 @@ If "File:" refers to an existing file in "Path:" then choosing [OK] will open it
 
 Choosing [CANCEL] will abandon the dialog and if it was launched by starting ped with no arguments the editor will exit.
  
+# Buffer dialog
+![Buffer Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/buffer_dialog.png)
+
+The Buffer dialog allows you to choose among the current files you have open and make it the current file in the current frame. You can have the same buffer in multiple different frames. Modified buffers will have an asterisk next to them. 
+
 # File find dialog
 ![File Find Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/file_find.png)
 
