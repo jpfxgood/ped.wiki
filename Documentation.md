@@ -102,13 +102,30 @@ The current frame can be split using the Alt-v for vertical or Alt-h for horizon
 
 The F4 key moves through the frames sequentially, clicking the mouse in a frame will make it the current frame and moves the cursor to the location clicked. Clicking and dragging and releasing inside a frame will mark all of the swiped text (sorry there is no feedback during mouse movement).
 
-You can see the help for the editor in a buffer by pressing F1. 
+The arrow keys move the cursor around in the current buffer and frame, Ctrl-right and Ctrl-left move one word at a time left and right, Page Up and Page Down move one page at a time. End goes first to the end of the line, then End of the screen, then end of the file, Home works similarly, any intervening navigation resets the behavior. Alt-g launches the Goto dialog and allows you to jump to a line in the current buffer by number. F5 launches the Search dialog to find text with Python regular expressions in the current buffer. F6 launches the Search and Replace dialog allowing you to replace text matching a Python regular expression in the current buffer.
+
+Typing at the current position inserts text or deletes the current marked text and begins inserting text. Backspace deletes the character before the cursor, Del deletes the character under the cursor.
+
+Alt-m marks text in a span following the cursor position. Alt-l marks text in complete lines following the cursor. Alt-c marks text in a column across lines. Ctrl-c or '+' on your numeric keypad will copy the marked text. Ctrl-x or '-' on your numeric keypad will cut the marked text. Ctrl-v or Ins will insert the text on the clipboard. The insertion will follow the shape of the original mark, so column cut text will insert itself across multiple lines in a column for example. '+' and '-' with no mark are short cuts for copy the current line and cut the current line respectively.
+
+Alt-u undoes the last editor action, the undo history goes back to the start of editing the buffer or the last save.
 
 You can start recording a keyboard macro by pressing F9, end recording by pressing F9 again. You can play the macro by pressing F11 or Alt-a.
 
 You can transfer the system clipboard to the current editor clipboard by pressing F8, F7 transfers the current editor clipboard to the system clipboard.
 
+Alt-f will launch the File find dialog which can be used to find files by name patterns or by searching their contents with python regular expressions.
+
+Shift-F10  will launch the SFTP File Manager dialog which will allow you to manage and transfer files to and from an SFTP server.
+
 Alt-w or Ctrl-s will save the current buffer in the frame. Alt-x will attempt to save all modified buffers before exiting. If a file has been modified outside of the editor you will be prompted to approve overwriting those changes. Esc will exit the editor without saving, it will warn you if you have modified buffers and you can cancel the exit.
+
+You can see the help for the editor in a buffer by pressing F1 or Alt-i. 
+
+# Goto dialog
+![Goto Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/goto_dialog.png) 
+
+The Goto dialog allows you to enter a line number from 0 to number of lines minus 1 to jump to in the current buffer in the current frame.  
 
 # File open dialog
 ![File Open Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/file_open.png)   
