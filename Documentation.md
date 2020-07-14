@@ -38,7 +38,7 @@ example ~/.pedopts file:
     alt-g or ctrl-g:        goto a line by number
     alt-w or ctrl-s:        save current file
     alt-o or ctrl-w:        save current file to a different file
-    ctrl-f:                 show full name of current buffer
+    ctrl-f:                 show full name of current buffer, or toggle follow mode in a streaming buffer
     alt-f:                  find files or search within files
     alt-b:                  buffer list, switch buffers directly
     all-d:                  kill the current buffer
@@ -114,6 +114,8 @@ You can start recording a keyboard macro by pressing F9, end recording by pressi
 
 You can transfer the system clipboard to the current editor clipboard by pressing F8, F7 transfers the current editor clipboard to the system clipboard.
 
+F10 will launch the Shell command dialog where you can type any shell command and it will be executed and it's output will stream into a new buffer. If the command generates a lot of output the buffer will continue to update dynamically. If you press CTRL-F in this buffer it will toggle follow mode which keeps the screen position updated to the current end of the file so you can see the latest output. If you want to follow the contents of a log or file you can do a command like "tail -f filename.log" as the command.
+
 Alt-f will launch the File find dialog which can be used to find files by name patterns or by searching their contents with python regular expressions.
 
 Shift-F10  will launch the SFTP File Manager dialog which will allow you to manage and transfer files to and from an SFTP server.
@@ -178,7 +180,7 @@ A search and replace is treated as a single undo action so if you mess up you ca
 # Shell command dialog
 ![Shell Command Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/shell_cmd.png)
 
-The input to the Shell command dialog is a shell command that you want executed and the output of that command will be put into a new read only buffer and become the current buffer in your current editor frame. One thing to consider is that depending on what you edited last the current directory for that shell will be different. If you want to be sure, be explicit about paths in your shell commands.
+The input to the Shell command dialog is a shell command that you want executed and the output of that command will be put into a new read only buffer and become the current buffer in your current editor frame. If the output is streaming the buffer will continue to update. CTRL-F in the buffer will toggle follow mode which will keep the screen position at the end of the growing file. One thing to consider is that depending on what you edited last the current directory for that shell will be different. If you want to be sure, be explicit about paths in your shell commands.
 
 # SFTP File Manager dialog
 ![SFTP File Manager Dialog Image](https://github.com/jpfxgood/ped/blob/master/images/sftp_dialog.png)
