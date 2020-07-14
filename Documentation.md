@@ -17,6 +17,7 @@
       -d, --dumpkeymap      dump the default keymap to ~/.pedkeymap and default
                             kedefs to ~/.pedkeydef and exit
 
+Note that you can launch the editor by piping a stream into it, this will create a streaming buffer that dynamically follows the output of the command you piped. See below under the F10 Shell command for more information.
 
 All command line parameters can be defaulted by creating a file called ~/.pedopts and including them as they would appear on the command line in the file.
 
